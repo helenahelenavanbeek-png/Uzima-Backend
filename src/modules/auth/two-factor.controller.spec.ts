@@ -57,7 +57,9 @@ describe('TwoFactorController', () => {
   it('recover passes the user id and the backup code', async () => {
     service.verifyBackupCode.mockResolvedValue({ valid: true });
 
-    await expect(controller.recover(req, { backupCode: 'abcd-efgh' })).resolves.toEqual({ valid: true });
+    await expect(controller.recover(req, { backupCode: 'abcd-efgh' })).resolves.toEqual({
+      valid: true,
+    });
     expect(service.verifyBackupCode).toHaveBeenCalledWith('user-1', 'abcd-efgh');
   });
 

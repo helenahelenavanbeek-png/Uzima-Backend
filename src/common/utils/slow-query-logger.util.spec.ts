@@ -7,13 +7,14 @@ describe('withSlowQueryLogging', () => {
   let consoleSpies: jest.SpyInstance[];
 
   /** The next two Date.now() calls: when the query starts and when it ends. */
-  const clock = (start: number, end: number) => now.mockReturnValueOnce(start).mockReturnValueOnce(end);
+  const clock = (start: number, end: number) =>
+    now.mockReturnValueOnce(start).mockReturnValueOnce(end);
 
   beforeEach(() => {
     warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation(() => undefined);
     now = jest.spyOn(Date, 'now');
     consoleSpies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((method) =>
-      jest.spyOn(console, method).mockImplementation(() => undefined),
+      jest.spyOn(console, method).mockImplementation(() => undefined)
     );
   });
 
@@ -48,7 +49,9 @@ describe('withSlowQueryLogging', () => {
   it('returns what the query returns', async () => {
     clock(0, 10);
 
-    await expect(withSlowQueryLogging('search', async () => ({ rows: 3 }))).resolves.toEqual({ rows: 3 });
+    await expect(withSlowQueryLogging('search', async () => ({ rows: 3 }))).resolves.toEqual({
+      rows: 3,
+    });
   });
 
   it('still logs, and rethrows, when a slow query fails', async () => {
@@ -57,7 +60,7 @@ describe('withSlowQueryLogging', () => {
     await expect(
       withSlowQueryLogging('search', async () => {
         throw new Error('boom');
-      }),
+      })
     ).rejects.toThrow('boom');
 
     expect(warn).toHaveBeenCalledWith('[slow-query] search took 300ms (threshold 200ms)');
